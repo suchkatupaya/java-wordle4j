@@ -30,7 +30,11 @@ public class Wordle {
                     try {
                         String gameMessage = game.processGuess(guessWord);
                         System.out.println(gameMessage);
-                        log.println("Ввод игрока: " + guessWord + " | Ответ игры: " + gameMessage);
+                        log.println(String.format(
+                                "Ввод игрока: %s | Ответ игры: %s",
+                                guessWord,
+                                gameMessage
+                        ));
                     } catch (WordleGameException exc) {
                         System.out.println(exc.getMessage());
                         log.println("Игровая ошибка: " + exc.getMessage());

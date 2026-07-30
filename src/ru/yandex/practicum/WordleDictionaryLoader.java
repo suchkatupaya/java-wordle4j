@@ -12,12 +12,14 @@ import java.util.List;
  */
 public class WordleDictionaryLoader {
 
+    private static final String DEFAULT_DICTIONARY_FILE_NAME = "words_ru.txt";
+    private static final int WORD_LENGTH = 5;
+
     private final PrintWriter log;
     private final String fileName;
 
-
     public WordleDictionaryLoader(PrintWriter log) {
-        this(log, "words_ru.txt");
+        this(log, DEFAULT_DICTIONARY_FILE_NAME);
     }
 
     public WordleDictionaryLoader(PrintWriter log, String fileName) {
@@ -34,7 +36,7 @@ public class WordleDictionaryLoader {
             String word;
             while ((word = bufferedReader.readLine()) != null) {
                 word = word.toLowerCase().replace("ё", "е");
-                if (word.length() == 5) {
+                if (word.length() == WORD_LENGTH) {
                     words.add(word);
                 }
             }
